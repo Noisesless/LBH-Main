@@ -9,6 +9,6 @@ export default defineConfig({
     react()
   ],
   server: {
-    port: 8000
+    port: 6600
   }
 })

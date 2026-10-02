@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { User, Lock, WarningCircle, X, SpinnerGap } from '@phosphor-icons/react';
 
 const LoginModal = ({ show, onClose, onLoginSuccess }) => {
   const [username, setUsername] = useState('');
@@ -33,51 +34,75 @@ const LoginModal = ({ show, onClose, onLoginSuccess }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[100] bg-black bg-opacity-50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-white w-full max-w-md p-8 rounded-2xl shadow-xl relative">
-        <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">✕</button>
-        <div className="text-center mb-8 mt-2">
-          <div className="mb-4">
-            <img src="/logo lbh.jpeg" alt="Logo LBH PK" className="h-24 mx-auto rounded-full object-cover border-4 border-yellow-600 shadow-lg" />
+    <div className="fixed inset-0 z-[100] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-white w-full max-w-md p-8 rounded-3xl shadow-2xl relative border border-slate-100">
+        <button onClick={onClose} className="absolute top-5 right-5 text-slate-400 hover:text-slate-600 text-lg w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center transition">
+          <X size={18} weight="bold" />
+        </button>
+        <div className="text-center mb-8 mt-1">
+          <div className="mb-4 flex justify-center">
+            <img src="/logo lbh.jpeg" alt="Logo LBH PK" className="h-20 w-20 rounded-full object-cover" />
           </div>
-          <h1 className="text-2xl font-bold text-yellow-700">PUNGGAWA KEADILAN</h1>
-          <p className="text-[10px] text-yellow-600/80 tracking-widest italic mt-1">Pro Justitia</p>
-          <p className="text-slate-500 text-sm mt-3">Sistem Manajemen Kantor Hukum</p>
+          <h1 className="text-2xl font-bold text-slate-900 font-serif">PUNGGAWA KEADILAN</h1>
+          <p className="text-[10px] text-amber-600 font-bold tracking-[0.2em] uppercase mt-1">Pro Justitia</p>
+          <p className="text-slate-500 text-xs mt-2">Portal Sistem Manajemen Kantor Hukum</p>
         </div>
 
         <form onSubmit={handleSubmit}>
           <div className="mb-4">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Username</label>
-            <input
-              type="text"
-              value={username}
-              onChange={e => setUsername(e.target.value)}
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-yellow-500 focus:outline-none"
-              placeholder="Username"
-              required
-            />
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">Username</label>
+            <div className="relative">
+              <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                <User size={18} weight="regular" />
+              </span>
+              <input
+                type="text"
+                value={username}
+                onChange={e => setUsername(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm transition"
+                placeholder="Username"
+                required
+              />
+            </div>
           </div>
 
           <div className="mb-6">
-            <label className="block text-sm font-medium text-gray-700 mb-1">Password</label>
-            <input
-              type="password"
-              value={password}
-              onChange={e => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-yellow-500 focus:outline-none"
-              placeholder="Password"
-              required
-            />
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">Password</label>
+            <div className="relative">
+              <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                <Lock size={18} weight="regular" />
+              </span>
+              <input
+                type="password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm transition"
+                placeholder="Password"
+                required
+              />
+            </div>
           </div>
 
           {error && (
-            <div className="mb-4 p-3 bg-red-50 text-red-600 text-sm rounded-lg flex items-center gap-2">
-              ⚠️ <span>{error}</span>
+            <div className="mb-4 p-3 bg-red-50 text-red-600 text-xs rounded-xl flex items-center gap-2 border border-red-100">
+              <WarningCircle size={18} weight="fill" className="shrink-0" />
+              <span>{error}</span>
             </div>
           )}
 
-          <button type="submit" disabled={loading} className="w-full bg-slate-900 text-yellow-400 py-3 rounded-xl font-bold text-lg shadow-lg hover:bg-slate-800 transition disabled:opacity-60">
-            {loading ? '⏳ Memproses...' : 'Masuk'}
+          <button
+            type="submit"
+            disabled={loading}
+            className="w-full bg-slate-950 text-amber-400 py-3 rounded-xl font-bold text-base shadow-lg shadow-slate-900/30 hover:bg-slate-900 transition disabled:opacity-60 flex items-center justify-center gap-2"
+          >
+            {loading ? (
+              <>
+                <SpinnerGap size={20} className="animate-spin" />
+                <span>Memproses...</span>
+              </>
+            ) : (
+              <span>Masuk Portal</span>
+            )}
           </button>
         </form>
 

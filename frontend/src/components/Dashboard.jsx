@@ -1,4 +1,35 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import {
+  House,
+  CheckSquareOffset,
+  Briefcase,
+  FileText,
+  UserCircle,
+  Globe,
+  Database,
+  Article,
+  X,
+  SignOut,
+  List,
+  Bell,
+  Scales,
+  Users,
+  Flame,
+  Clock,
+  Check,
+  CheckCircle,
+  Circle,
+  Trash,
+  Plus,
+  User,
+  UploadSimple,
+  DownloadSimple,
+  PencilSimple,
+  Image as ImageIcon,
+  Newspaper,
+  FloppyDisk,
+  Envelope
+} from '@phosphor-icons/react';
 
 const pageTitles = {
   home: 'Beranda',
@@ -247,14 +278,15 @@ const Dashboard = ({ user, onLogout }) => {
             {/* Close button (mobile) */}
             <button
               onClick={() => setSidebarOpen(false)}
-              className="absolute top-3 right-3 md:hidden w-7 h-7 flex items-center justify-center text-slate-400 hover:text-white rounded hover:bg-slate-800"
+              className="absolute top-3 right-3 md:hidden w-8 h-8 flex items-center justify-center text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+              aria-label="Tutup Menu"
             >
-              ✕
+              <X size={18} weight="bold" />
             </button>
             {/* Logo Circular naik ke atas - lebih kecil */}
             <div className="flex justify-center mb-3">
               <div className="relative">
-                <img src="/logo lbh.jpeg" alt="Logo LBH PK" className="h-16 w-16 md:h-20 md:w-20 rounded-full object-cover border-[2.5px] border-yellow-500 shadow-[0_0_0_5px_rgba(234,179,8,0.08)]" />
+                <img src="/logo lbh.jpeg" alt="Logo LBH PK" className="h-16 w-16 md:h-20 md:w-20 rounded-full object-cover" />
               </div>
             </div>
             {/* Judul */}
@@ -304,8 +336,9 @@ const Dashboard = ({ user, onLogout }) => {
 
         {/* Tombol Keluar */}
         <div className="p-4 pt-2 border-t border-slate-800/70 bg-slate-950 flex-shrink-0">
-          <button onClick={onLogout} className="group w-full relative overflow-hidden py-2.5 px-5 rounded-lg bg-red-600 hover:bg-red-700 shadow-lg shadow-red-900/30 hover:shadow-red-900/50 transition-all duration-200 text-sm font-bold flex items-center justify-center gap-2 tracking-wide text-white">
-            <span className="relative z-10">Keluar</span>
+          <button onClick={onLogout} className="group w-full relative overflow-hidden py-2.5 px-5 rounded-lg bg-red-600/90 hover:bg-red-600 shadow-lg shadow-red-950/40 hover:shadow-red-900/50 transition-all duration-200 text-sm font-bold flex items-center justify-center gap-2.5 tracking-wide text-white">
+            <SignOut size={18} weight="bold" />
+            <span>Keluar Sistem</span>
           </button>
         </div>
       </aside>
@@ -317,24 +350,21 @@ const Dashboard = ({ user, onLogout }) => {
             {/* Hamburger (mobile) */}
             <button
               onClick={() => setSidebarOpen(true)}
-              className="md:hidden w-10 h-10 flex items-center justify-center text-slate-700 hover:bg-gray-100 rounded-lg"
+              className="md:hidden w-10 h-10 flex items-center justify-center text-slate-700 hover:bg-gray-100 rounded-lg transition"
+              aria-label="Buka Menu"
             >
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
-                <line x1="3" y1="6" x2="21" y2="6" />
-                <line x1="3" y1="12" x2="21" y2="12" />
-                <line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
+              <List size={22} weight="bold" />
             </button>
-            <img src="/logo lbh.jpeg" alt="Logo" className="md:hidden w-8 h-8 rounded-full object-cover border border-yellow-600" />
+            <img src="/logo lbh.jpeg" alt="Logo" className="md:hidden w-8 h-8 rounded-full object-cover" />
             <h2 className="text-lg md:text-2xl font-semibold text-slate-800">{pageTitles[tab]}</h2>
           </div>
           <div className="flex items-center space-x-2 md:space-x-3">
-            <button className="p-2 rounded-full hover:bg-gray-100 relative" title="Notifikasi">
-              🔔
-              <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+            <button className="p-2 rounded-full hover:bg-gray-100 text-slate-600 hover:text-slate-900 relative transition" title="Notifikasi">
+              <Bell size={20} weight="regular" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-amber-500 rounded-full ring-2 ring-white"></span>
             </button>
-            <button onClick={onLogout} className="p-2 rounded-full hover:bg-gray-100" title="Keluar">
-              <span className="text-red-500">⏻</span>
+            <button onClick={onLogout} className="p-2 rounded-full hover:bg-red-50 text-slate-600 hover:text-red-600 transition" title="Keluar">
+              <SignOut size={20} weight="bold" />
             </button>
             <div className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-slate-300 overflow-hidden border border-slate-400">
               <img src={user?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user?.full_name || 'User')}&background=random`} alt="User" className="w-full h-full object-cover" />
@@ -345,32 +375,36 @@ const Dashboard = ({ user, onLogout }) => {
         <div className="p-4 md:p-8 max-w-7xl mx-auto">
           {tab === 'home' && (
             <div>
-              <div className="relative bg-gradient-to-r from-yellow-600 to-amber-700 rounded-2xl p-6 md:p-8 mb-8 text-white shadow-xl overflow-hidden">
+              <div className="relative bg-gradient-to-r from-amber-600 via-amber-700 to-amber-800 rounded-2xl p-6 md:p-8 mb-8 text-white shadow-xl overflow-hidden">
                 <div className="relative z-10">
-                  <h2 className="text-2xl md:text-3xl font-bold mb-2">Selamat datang kembali, {user?.full_name || 'User'}! 👋</h2>
-                  <p className="text-yellow-100 max-w-xl">Ini adalah ringkasan aktivitas kantor hukum Anda hari ini. Tetap semangat dalam menegakkan keadilan.</p>
+                  <h2 className="text-2xl md:text-3xl font-bold mb-2">Selamat datang kembali, {user?.full_name || 'User'}!</h2>
+                  <p className="text-amber-100 max-w-xl">Ini adalah ringkasan aktivitas kantor hukum Anda hari ini. Tetap semangat dalam menegakkan keadilan.</p>
                 </div>
-                <div className="absolute top-0 right-0 -mt-4 -mr-4 opacity-20 text-9xl">⚖️</div>
+                <div className="absolute top-0 right-0 -mt-6 -mr-6 opacity-15 pointer-events-none text-white">
+                  <Scales size={180} weight="duotone" />
+                </div>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
-                <StatCard icon="📋" color="blue" label="Total Tugas" value={stats.tasks} sub={`${stats.tasksDone} selesai`} />
-                <StatCard icon="💼" color="indigo" label="Kasus Aktif" value={stats.casesOpen} sub={`${stats.casesTotal} total kasus`} />
-                <StatCard icon="📄" color="amber" label="Total Dokumen" value={stats.docs} sub="Tersimpan di sistem" />
-                <StatCard icon="👥" color="emerald" label="Total Klien" value={stats.clients} sub="Terdaftar aktif" />
+                <StatCard icon={CheckSquareOffset} color="blue" label="Total Tugas" value={stats.tasks} sub={`${stats.tasksDone} selesai`} />
+                <StatCard icon={Briefcase} color="indigo" label="Kasus Aktif" value={stats.casesOpen} sub={`${stats.casesTotal} total kasus`} />
+                <StatCard icon={FileText} color="amber" label="Total Dokumen" value={stats.docs} sub="Tersimpan di sistem" />
+                <StatCard icon={Users} color="emerald" label="Total Klien" value={stats.clients} sub="Terdaftar aktif" />
               </div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
                 <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                   <div className="flex justify-between items-center mb-6">
                     <h3 className="font-bold text-lg text-slate-800">Kasus Terbaru</h3>
-                    <button onClick={() => setTab('cases')} className="text-sm font-medium text-yellow-600 hover:text-yellow-700">Lihat Semua</button>
+                    <button onClick={() => setTab('cases')} className="text-sm font-medium text-amber-600 hover:text-amber-700">Lihat Semua</button>
                   </div>
                   <div className="space-y-4">
                     {cases.length > 0 ? cases.slice(-4).reverse().map(c => (
                       <div key={c.id} className="flex items-center justify-between p-4 rounded-xl border border-gray-50 hover:bg-slate-50 transition cursor-pointer">
                         <div className="flex items-center gap-4">
-                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-sm ${statusColor(c.status, 'bg', 'text')}`}>⚖️</div>
+                          <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold text-sm ${statusColor(c.status, 'bg', 'text')}`}>
+                            <Scales size={20} weight="duotone" />
+                          </div>
                           <div>
                             <div className="font-bold text-slate-800 text-sm">{c.title}</div>
                             <div className="text-xs text-slate-500">{c.client_name}</div>
@@ -384,7 +418,10 @@ const Dashboard = ({ user, onLogout }) => {
 
                 <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-6">
                   <div className="flex justify-between items-center mb-6">
-                    <h3 className="font-bold text-lg text-slate-800 flex items-center">🔥 Tugas Prioritas</h3>
+                    <h3 className="font-bold text-lg text-slate-800 flex items-center gap-2">
+                      <Flame size={20} weight="fill" className="text-red-500" />
+                      <span>Tugas Prioritas</span>
+                    </h3>
                   </div>
                   <div className="space-y-4">
                     {priorityTasks.length > 0 ? priorityTasks.map(task => (
@@ -393,10 +430,13 @@ const Dashboard = ({ user, onLogout }) => {
                         <div className="bg-gray-50 p-4 rounded-xl border border-gray-100 group hover:border-red-200 transition">
                           <div className="flex justify-between items-start mb-1">
                             <div className="font-bold text-sm text-slate-800">{task.title}</div>
-                            <button onClick={() => toggleTask(task.id)} className="text-gray-300 hover:text-green-500 transition">✓</button>
+                            <button onClick={() => toggleTask(task.id)} className="text-gray-300 hover:text-emerald-500 transition" title="Tandai Selesai">
+                              <Check size={16} weight="bold" />
+                            </button>
                           </div>
-                          <div className="text-xs text-slate-500 flex items-center gap-2">
-                            <span>⏰ {formatDate(task.date)}</span>
+                          <div className="text-xs text-slate-500 flex items-center gap-1.5">
+                            <Clock size={13} weight="regular" />
+                            <span>{formatDate(task.date)}</span>
                           </div>
                         </div>
                       </div>
@@ -429,21 +469,27 @@ const Dashboard = ({ user, onLogout }) => {
                         <h4 className={`font-bold text-slate-800 ${task.status === 'completed' ? 'line-through' : ''}`}>{task.title}</h4>
                       </div>
                       <div className="text-sm text-slate-500 flex flex-wrap gap-2">
-                        <span className="flex items-center">⏰ {formatDate(task.date)}</span>
+                        <span className="flex items-center gap-1.5"><Clock size={13} weight="regular" /> {formatDate(task.date)}</span>
                         <span className="bg-gray-100 px-2 rounded text-xs py-0.5">{task.type}</span>
-                        {task.case_id && <span className="bg-blue-100 text-blue-800 px-2 rounded text-xs py-0.5 flex items-center">💼 {getCaseName(task.case_id)}</span>}
+                        {task.case_id && <span className="bg-blue-100 text-blue-800 px-2 rounded text-xs py-0.5 flex items-center gap-1"><Briefcase size={12} weight="fill" /> {getCaseName(task.case_id)}</span>}
                       </div>
                     </div>
                     <div className="flex flex-col space-y-2 ml-2">
-                      <button onClick={() => toggleTask(task.id)} className="text-gray-400 hover:text-green-600 text-xl">{task.status === 'completed' ? '✅' : '○'}</button>
-                      <button onClick={() => deleteTask(task.id)} className="text-gray-300 hover:text-red-500">🗑️</button>
+                      <button onClick={() => toggleTask(task.id)} className="text-slate-400 hover:text-emerald-600 transition" title="Ubah status">
+                        {task.status === 'completed' ? <CheckCircle size={22} weight="fill" className="text-emerald-600" /> : <Circle size={22} weight="regular" />}
+                      </button>
+                      <button onClick={() => deleteTask(task.id)} className="text-slate-300 hover:text-red-500 transition" title="Hapus tugas">
+                        <Trash size={18} weight="regular" />
+                      </button>
                     </div>
                   </div>
                 ))}
                 {filteredTasks.length === 0 && <div className="text-center py-12 text-slate-400">Tidak ada tugas.</div>}
               </div>
 
-              <button onClick={() => setShowAddModal(true)} className="fixed bottom-20 right-4 md:bottom-8 md:right-8 bg-yellow-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center text-2xl hover:bg-yellow-700 transition transform hover:scale-105 z-30">+</button>
+              <button onClick={() => setShowAddModal(true)} className="fixed bottom-20 right-4 md:bottom-8 md:right-8 bg-amber-600 text-slate-950 w-14 h-14 rounded-full shadow-lg flex items-center justify-center hover:bg-amber-500 transition transform hover:scale-105 z-30 font-bold" title="Tambah Tugas">
+                <Plus size={24} weight="bold" />
+              </button>
             </div>
           )}
 
@@ -451,7 +497,10 @@ const Dashboard = ({ user, onLogout }) => {
             <div>
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-lg font-bold">Daftar Kasus</h3>
-                <button onClick={() => setShowAddCaseModal(true)} className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm shadow hover:bg-slate-700 transition">+ Tambah Kasus</button>
+                <button onClick={() => setShowAddCaseModal(true)} className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm shadow hover:bg-slate-800 transition flex items-center gap-1.5">
+                  <Plus size={16} weight="bold" />
+                  <span>Tambah Kasus</span>
+                </button>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pb-20">
                 {cases.map(c => (
@@ -459,7 +508,10 @@ const Dashboard = ({ user, onLogout }) => {
                     <div className="flex justify-between items-start">
                       <h4 className="font-bold text-lg text-slate-800">{c.title}</h4>
                     </div>
-                    <div className="text-sm text-slate-500 mt-1 mb-3">👤 {c.client_name}</div>
+                    <div className="text-sm text-slate-500 mt-1 mb-3 flex items-center gap-1.5">
+                      <User size={15} weight="regular" className="text-slate-400" />
+                      <span>{c.client_name}</span>
+                    </div>
                     <p className="text-sm text-gray-600 mb-4 line-clamp-2">{c.description}</p>
                     <div className="flex items-center justify-between">
                       <span className={`px-2 py-1 rounded text-xs font-semibold ${statusColor(c.status, 'bg', 'text')}`}>{c.status}</span>
@@ -469,7 +521,10 @@ const Dashboard = ({ user, onLogout }) => {
                           <option value="On Hold">On Hold</option>
                           <option value="Closed">Closed</option>
                         </select>
-                        <button onClick={() => deleteCase(c.id)} className="text-red-400 hover:text-red-600 text-sm">Hapus</button>
+                        <button onClick={() => deleteCase(c.id)} className="text-red-500 hover:text-red-700 text-sm flex items-center gap-1">
+                          <Trash size={15} weight="regular" />
+                          <span>Hapus</span>
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -483,7 +538,10 @@ const Dashboard = ({ user, onLogout }) => {
             <div>
               <div className="flex justify-between items-center mb-6">
                 <h3 className="text-lg font-bold">Dokumentasi Hukum</h3>
-                <button onClick={() => setShowAddDocModal(true)} className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm shadow hover:bg-slate-700 transition">⬆ Upload Dokumen</button>
+                <button onClick={() => setShowAddDocModal(true)} className="bg-slate-900 text-white px-4 py-2 rounded-lg text-sm shadow hover:bg-slate-800 transition flex items-center gap-1.5">
+                  <UploadSimple size={16} weight="bold" />
+                  <span>Upload Dokumen</span>
+                </button>
               </div>
               <div className="bg-white rounded-xl shadow-sm overflow-hidden">
                 <table className="w-full text-left text-sm text-gray-600">
@@ -501,7 +559,9 @@ const Dashboard = ({ user, onLogout }) => {
                       <tr key={doc.id} className="hover:bg-gray-50 transition">
                         <td className="px-6 py-4">
                           <div className="flex items-center gap-3">
-                            <div className="w-8 h-8 rounded bg-blue-100 text-blue-600 flex items-center justify-center">📄</div>
+                            <div className="w-8 h-8 rounded bg-amber-100 text-amber-700 flex items-center justify-center">
+                              <FileText size={18} weight="duotone" />
+                            </div>
                             <div className="font-bold text-gray-800">{doc.title}</div>
                           </div>
                         </td>
@@ -509,8 +569,12 @@ const Dashboard = ({ user, onLogout }) => {
                         <td className="px-6 py-4 text-xs">{getCaseName(doc.case_id)}</td>
                         <td className="px-6 py-4">{formatDate(doc.date)}</td>
                         <td className="px-6 py-4 text-right">
-                          <button className="text-gray-400 hover:text-blue-600 mr-2">⬇</button>
-                          <button onClick={() => deleteDocument(doc.id)} className="text-gray-400 hover:text-red-600">🗑️</button>
+                          <button className="text-slate-400 hover:text-amber-600 mr-2 p-1" title="Unduh">
+                            <DownloadSimple size={17} weight="bold" />
+                          </button>
+                          <button onClick={() => deleteDocument(doc.id)} className="text-slate-400 hover:text-red-600 p-1" title="Hapus">
+                            <Trash size={17} weight="regular" />
+                          </button>
                         </td>
                       </tr>
                     ))}
@@ -529,9 +593,15 @@ const Dashboard = ({ user, onLogout }) => {
                   <div className="text-center md:text-left flex-1">
                     <h3 className="text-2xl font-bold text-slate-800">{user?.full_name}</h3>
                     <span className="inline-block mt-2 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-yellow-100 text-yellow-700">{user?.role}</span>
-                    <div className="mt-4 space-y-1 text-sm text-slate-600">
-                      <p>👤 Username: <strong>{user?.username}</strong></p>
-                      <p>📧 Email: <strong>{user?.email || '-'}</strong></p>
+                    <div className="mt-4 space-y-1.5 text-sm text-slate-600">
+                      <p className="flex items-center gap-2">
+                        <User size={16} weight="regular" className="text-slate-400" />
+                        <span>Username: <strong>{user?.username}</strong></span>
+                      </p>
+                      <p className="flex items-center gap-2">
+                        <Envelope size={16} weight="regular" className="text-slate-400" />
+                        <span>Email: <strong>{user?.email || '-'}</strong></span>
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -552,7 +622,10 @@ const Dashboard = ({ user, onLogout }) => {
                 <div className="bg-white rounded-xl shadow-sm p-6">
                   <div className="flex justify-between items-center mb-4">
                     <h3 className="text-lg font-bold">Pengacara</h3>
-                    <button onClick={() => openAddUser('lawyer')} className="bg-slate-900 text-white px-3 py-2 rounded-lg text-sm shadow hover:bg-slate-700 transition">+ Tambah</button>
+                    <button onClick={() => openAddUser('lawyer')} className="bg-slate-900 text-white px-3 py-1.5 rounded-lg text-sm shadow hover:bg-slate-800 transition flex items-center gap-1.5">
+                      <Plus size={14} weight="bold" />
+                      <span>Tambah</span>
+                    </button>
                   </div>
                   <div className="space-y-2">
                     {users.filter(u => u.role === 'lawyer').map(u => (
@@ -563,8 +636,12 @@ const Dashboard = ({ user, onLogout }) => {
                           <div className="text-xs text-gray-400">{u.username}</div>
                         </div>
                         <div className="flex gap-2">
-                          <button onClick={() => openEditUser(u)} className="text-gray-500 hover:text-blue-600">✏️</button>
-                          <button onClick={() => deleteUser(u.id)} className="text-gray-400 hover:text-red-600">🗑️</button>
+                          <button onClick={() => openEditUser(u)} className="p-1 text-slate-400 hover:text-amber-600 transition" title="Ubah">
+                            <PencilSimple size={16} weight="regular" />
+                          </button>
+                          <button onClick={() => deleteUser(u.id)} className="p-1 text-slate-400 hover:text-red-600 transition" title="Hapus">
+                            <Trash size={16} weight="regular" />
+                          </button>
                         </div>
                       </div>
                     ))}
@@ -574,7 +651,10 @@ const Dashboard = ({ user, onLogout }) => {
                 <div className="bg-white rounded-xl shadow-sm p-6">
                   <div className="flex justify-between items-center mb-4">
                     <h3 className="text-lg font-bold">Klien</h3>
-                    <button onClick={() => openAddUser('client')} className="bg-slate-900 text-white px-3 py-2 rounded-lg text-sm shadow hover:bg-slate-700 transition">+ Tambah</button>
+                    <button onClick={() => openAddUser('client')} className="bg-slate-900 text-white px-3 py-1.5 rounded-lg text-sm shadow hover:bg-slate-800 transition flex items-center gap-1.5">
+                      <Plus size={14} weight="bold" />
+                      <span>Tambah</span>
+                    </button>
                   </div>
                   <div className="space-y-2">
                     {users.filter(u => u.role === 'client').map(u => (
@@ -585,8 +665,12 @@ const Dashboard = ({ user, onLogout }) => {
                           <div className="text-xs text-gray-400">{u.username}</div>
                         </div>
                         <div className="flex gap-2">
-                          <button onClick={() => openEditUser(u)} className="text-gray-500 hover:text-blue-600">✏️</button>
-                          <button onClick={() => deleteUser(u.id)} className="text-gray-400 hover:text-red-600">🗑️</button>
+                          <button onClick={() => openEditUser(u)} className="p-1 text-slate-400 hover:text-amber-600 transition" title="Ubah">
+                            <PencilSimple size={16} weight="regular" />
+                          </button>
+                          <button onClick={() => deleteUser(u.id)} className="p-1 text-slate-400 hover:text-red-600 transition" title="Hapus">
+                            <Trash size={16} weight="regular" />
+                          </button>
                         </div>
                       </div>
                     ))}
@@ -600,7 +684,10 @@ const Dashboard = ({ user, onLogout }) => {
                   <h3 className="text-lg font-bold">Pengadilan</h3>
                   <div className="flex gap-2">
                     <input type="text" value={newCourt} onChange={e => setNewCourt(e.target.value)} placeholder="Nama Pengadilan" className="px-3 py-2 border rounded-lg text-sm" />
-                    <button onClick={() => addCourt(newCourt)} className="bg-slate-900 text-white px-3 py-2 rounded-lg text-sm">Tambah</button>
+                    <button onClick={() => addCourt(newCourt)} className="bg-slate-900 text-white px-3 py-2 rounded-lg text-sm flex items-center gap-1.5">
+                      <Plus size={14} weight="bold" />
+                      <span>Tambah</span>
+                    </button>
                   </div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
@@ -609,13 +696,19 @@ const Dashboard = ({ user, onLogout }) => {
                       <div className="flex items-center gap-2 w-full">
                         {editingCourt === c ? <input type="text" value={editCourtName} onChange={e => setEditCourtName(e.target.value)} className="flex-1 px-3 py-2 border rounded-lg text-sm" /> : <span className="flex-1">{c}</span>}
                         <div className="flex gap-2">
-                          {editingCourt !== c ? <button onClick={() => startEditCourt(c)} className="text-gray-500 hover:text-blue-600">✏️</button> : (
+                          {editingCourt !== c ? (
+                            <button onClick={() => startEditCourt(c)} className="p-1 text-slate-400 hover:text-amber-600 transition" title="Ubah">
+                              <PencilSimple size={16} weight="regular" />
+                            </button>
+                          ) : (
                             <>
-                              <button onClick={() => renameCourt(c, editCourtName)} className="text-white bg-yellow-600 px-2 py-1 rounded text-xs">Simpan</button>
+                              <button onClick={() => renameCourt(c, editCourtName)} className="text-white bg-amber-600 px-2 py-1 rounded text-xs">Simpan</button>
                               <button onClick={cancelEditCourt} className="text-gray-500 px-2 py-1 rounded text-xs">Batal</button>
                             </>
                           )}
-                          <button onClick={() => deleteCourt(c)} className="text-gray-400 hover:text-red-600">🗑️</button>
+                          <button onClick={() => deleteCourt(c)} className="p-1 text-slate-400 hover:text-red-600 transition" title="Hapus">
+                            <Trash size={16} weight="regular" />
+                          </button>
                         </div>
                       </div>
                     </div>
@@ -630,10 +723,16 @@ const Dashboard = ({ user, onLogout }) => {
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-6">
                 <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
                   <div>
-                    <h3 className="font-bold text-slate-800 text-lg">👥 Tim Kami</h3>
+                    <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
+                      <Users size={22} weight="duotone" className="text-amber-500" />
+                      <span>Tim Kami</span>
+                    </h3>
                     <p className="text-xs text-slate-400 mt-0.5">Kelola anggota tim yang tampil di website</p>
                   </div>
-                  <button onClick={openAddTeam} className="bg-yellow-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-yellow-700 transition flex items-center gap-2">+ Tambah Anggota</button>
+                  <button onClick={openAddTeam} className="bg-amber-600 text-slate-950 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-amber-500 transition flex items-center gap-2 shadow-sm">
+                    <Plus size={16} weight="bold" />
+                    <span>Tambah Anggota</span>
+                  </button>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full">
@@ -652,8 +751,12 @@ const Dashboard = ({ user, onLogout }) => {
                           <td className="px-6 py-4"><span className="px-2.5 py-1 bg-yellow-50 text-yellow-700 rounded-lg text-xs font-medium">{t.position}</span></td>
                           <td className="px-6 py-4"><span className="text-sm text-slate-500">{t.region || '-'}</span></td>
                           <td className="px-6 py-4"><div className="flex justify-end gap-2">
-                            <button onClick={() => openEditTeam(t)} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition">✏️</button>
-                            <button onClick={() => deleteTeam(t.id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition">🗑️</button>
+                            <button onClick={() => openEditTeam(t)} className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition" title="Ubah">
+                              <PencilSimple size={18} weight="regular" />
+                            </button>
+                            <button onClick={() => deleteTeam(t.id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Hapus">
+                              <Trash size={18} weight="regular" />
+                            </button>
                           </div></td>
                         </tr>
                       ))}
@@ -666,10 +769,16 @@ const Dashboard = ({ user, onLogout }) => {
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                 <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
                   <div>
-                    <h3 className="font-bold text-slate-800 text-lg">🖼️ Galeri Kegiatan</h3>
+                    <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
+                      <ImageIcon size={22} weight="duotone" className="text-amber-500" />
+                      <span>Galeri Kegiatan</span>
+                    </h3>
                     <p className="text-xs text-slate-400 mt-0.5">Foto kegiatan yang tampil di website</p>
                   </div>
-                  <button onClick={() => alert('Upload galeri: untuk demo, edit data.json secara manual.')} className="bg-purple-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-purple-700 transition flex items-center gap-2">⬆ Upload Foto</button>
+                  <button onClick={() => alert('Upload galeri: untuk demo, edit data.json secara manual.')} className="bg-slate-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-slate-800 transition flex items-center gap-2">
+                    <UploadSimple size={16} weight="bold" />
+                    <span>Upload Foto</span>
+                  </button>
                 </div>
                 <div className="p-6">
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
@@ -677,11 +786,13 @@ const Dashboard = ({ user, onLogout }) => {
                       <div key={g.id} className="relative group rounded-xl overflow-hidden border border-gray-100 aspect-square shadow-sm">
                         <img src={`/${(g.image || '').replace(/^\/+/, '')}`} className="w-full h-full object-cover" alt="" />
                         <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition flex items-center justify-center">
-                          <button onClick={() => deleteGallery(g.id)} className="opacity-0 group-hover:opacity-100 transition bg-red-500 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg">🗑️</button>
+                          <button onClick={() => deleteGallery(g.id)} className="opacity-0 group-hover:opacity-100 transition bg-red-600 text-white w-9 h-9 rounded-full flex items-center justify-center shadow-lg hover:bg-red-700" title="Hapus Foto">
+                            <Trash size={16} weight="bold" />
+                          </button>
                         </div>
                       </div>
                     ))}
-                    {gallery.length === 0 && <div className="col-span-4 py-14 text-center text-slate-400">🖼️ Belum ada foto galeri.</div>}
+                    {gallery.length === 0 && <div className="col-span-4 py-14 text-center text-slate-400">Belum ada foto galeri.</div>}
                   </div>
                 </div>
               </div>
@@ -693,10 +804,16 @@ const Dashboard = ({ user, onLogout }) => {
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-6">
                 <div className="px-6 py-4 border-b border-gray-100 flex justify-between items-center">
                   <div>
-                    <h3 className="font-bold text-slate-800 text-lg">📰 Manajemen Artikel</h3>
+                    <h3 className="font-bold text-slate-800 text-lg flex items-center gap-2">
+                      <Newspaper size={22} weight="duotone" className="text-amber-500" />
+                      <span>Manajemen Artikel</span>
+                    </h3>
                     <p className="text-xs text-slate-400 mt-0.5">Kelola artikel yang tampil di website</p>
                   </div>
-                  <button onClick={openAddArticle} className="bg-yellow-600 text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-yellow-700 transition flex items-center gap-2">+ Tulis Artikel</button>
+                  <button onClick={openAddArticle} className="bg-amber-600 text-slate-950 px-4 py-2 rounded-xl text-sm font-semibold hover:bg-amber-500 transition flex items-center gap-2 shadow-sm">
+                    <Plus size={16} weight="bold" />
+                    <span>Tulis Artikel</span>
+                  </button>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full">
@@ -715,8 +832,12 @@ const Dashboard = ({ user, onLogout }) => {
                           <td className="px-6 py-4"><span className="px-2.5 py-1 bg-gray-100 text-gray-700 rounded-lg text-xs font-medium uppercase">{a.category}</span></td>
                           <td className="px-6 py-4"><span className="text-sm text-slate-500">{a.created_at}</span></td>
                           <td className="px-6 py-4"><div className="flex justify-end gap-2">
-                            <button onClick={() => openEditArticle(a)} className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition">✏️</button>
-                            <button onClick={() => deleteArticle(a.id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition">🗑️</button>
+                            <button onClick={() => openEditArticle(a)} className="p-2 text-slate-400 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition" title="Ubah">
+                              <PencilSimple size={18} weight="regular" />
+                            </button>
+                            <button onClick={() => deleteArticle(a.id)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Hapus">
+                              <Trash size={18} weight="regular" />
+                            </button>
                           </div></td>
                         </tr>
                       ))}
@@ -812,7 +933,10 @@ const Dashboard = ({ user, onLogout }) => {
           </div>
           <div className="flex justify-end gap-3 mt-6">
             <button onClick={() => setShowTeamModal(false)} className="px-5 py-2.5 bg-gray-100 text-slate-700 rounded-xl text-sm font-medium hover:bg-gray-200 transition">Batal</button>
-            <button onClick={saveTeam} disabled={!teamForm.name || !teamForm.position} className="px-5 py-2.5 bg-yellow-600 text-white rounded-xl text-sm font-medium hover:bg-yellow-700 transition disabled:opacity-50 disabled:cursor-not-allowed">💾 Simpan</button>
+            <button onClick={saveTeam} disabled={!teamForm.name || !teamForm.position} className="px-5 py-2.5 bg-amber-600 text-slate-950 rounded-xl text-sm font-bold hover:bg-amber-500 transition disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+              <FloppyDisk size={18} weight="bold" />
+              <span>Simpan</span>
+            </button>
           </div>
         </Modal>
       )}
@@ -828,7 +952,10 @@ const Dashboard = ({ user, onLogout }) => {
           </div>
           <div className="flex justify-end gap-3 mt-6">
             <button onClick={() => setShowAddArticleModal(false)} className="px-5 py-2.5 bg-gray-100 text-slate-700 rounded-xl text-sm font-medium hover:bg-gray-200 transition">Batal</button>
-            <button onClick={saveArticle} className="px-5 py-2.5 bg-yellow-600 text-white rounded-xl text-sm font-medium hover:bg-yellow-700 transition">💾 Simpan</button>
+            <button onClick={saveArticle} className="px-5 py-2.5 bg-amber-600 text-slate-950 rounded-xl text-sm font-bold hover:bg-amber-500 transition flex items-center gap-2">
+              <FloppyDisk size={18} weight="bold" />
+              <span>Simpan</span>
+            </button>
           </div>
         </Modal>
       )}
@@ -836,7 +963,7 @@ const Dashboard = ({ user, onLogout }) => {
   );
 };
 
-const StatCard = ({ icon, color, label, value, sub }) => {
+const StatCard = ({ icon: Icon, color, label, value, sub }) => {
   const colorMap = {
     blue:    { accent: 'text-blue-500',   soft: 'bg-blue-50',   deep: 'bg-blue-100' },
     indigo:  { accent: 'text-indigo-500', soft: 'bg-indigo-50', deep: 'bg-indigo-100' },
@@ -847,8 +974,8 @@ const StatCard = ({ icon, color, label, value, sub }) => {
   return (
     <div className="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md transition-all relative overflow-hidden group">
       <div className={`absolute -top-6 -right-6 w-24 h-24 ${c.soft} rounded-full transition-transform group-hover:scale-110`}></div>
-      <div className={`absolute top-3 right-4 w-11 h-11 ${c.deep} rounded-[30%] flex items-center justify-center shadow-sm`}>
-        <span className={`${c.accent} text-xl`}>{icon}</span>
+      <div className={`absolute top-3 right-4 w-11 h-11 ${c.deep} rounded-xl flex items-center justify-center shadow-sm`}>
+        {Icon && <Icon size={22} weight="duotone" className={c.accent} />}
       </div>
       <div className="text-slate-400 text-xs font-bold uppercase tracking-[0.15em] mb-1.5">{label}</div>
       <div className="text-3xl md:text-4xl font-bold text-slate-800">{value}</div>
@@ -861,7 +988,9 @@ const Modal = ({ onClose, title, children }) => (
   <div className="fixed inset-0 z-[60] flex items-end md:items-center justify-center p-4">
     <div className="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm" onClick={onClose}></div>
     <div className="bg-white w-full md:max-w-lg md:rounded-xl rounded-t-2xl p-6 relative transform transition-transform duration-300 max-h-[90vh] overflow-y-auto">
-      <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-xl">✕</button>
+      <button onClick={onClose} className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition p-1" aria-label="Tutup">
+        <X size={20} weight="bold" />
+      </button>
       <h3 className="text-xl font-bold mb-4 pr-8">{title}</h3>
       {children}
     </div>
@@ -901,31 +1030,35 @@ const statusColor = (status, bg = 'bg', text = 'text', border) => {
   return cls;
 };
 
-const HexIcon = ({ active }) => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill={active ? '#eab308' : 'none'} stroke={active ? '#eab308' : '#64748b'} strokeWidth="2.5" strokeLinejoin="round">
-    <polygon points="12 2 22 7 22 17 12 22 2 17 2 7 12 2" />
-  </svg>
-);
+const navIcons = {
+  home: House,
+  tasks: CheckSquareOffset,
+  cases: Briefcase,
+  documents: FileText,
+  profile: UserCircle,
+  web: Globe,
+  master: Database,
+  content: Article,
+};
 
-const NavItem = ({ id: _id, label, active, onClick, admin }) => {
+const NavItem = ({ id, label, active, onClick, admin }) => {
+  const IconComponent = navIcons[id] || House;
   return (
     <button
       onClick={onClick}
-      className={`w-full flex items-center gap-3 py-2.5 pl-6 pr-5 text-base font-semibold transition-all duration-150 group relative ${
+      className={`w-full flex items-center gap-3.5 py-3 pl-6 pr-5 text-sm font-semibold transition-all duration-150 group relative ${
         active
-          ? 'bg-slate-700/90 text-white'
+          ? 'bg-amber-500/15 text-amber-400 border-r-4 border-amber-500 font-bold'
           : admin
           ? 'text-slate-400 hover:text-white hover:bg-slate-800/40'
           : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
       }`}
     >
-      {active && (
-        <span className="absolute right-0 top-0 bottom-0 w-1.5 bg-yellow-500 rounded-l-sm"></span>
-      )}
-      <HexIcon active={active} />
+      <IconComponent size={20} weight={active ? 'fill' : 'regular'} className={active ? 'text-amber-400' : 'text-slate-400 group-hover:text-slate-200'} />
       <span className="tracking-wide">{label}</span>
     </button>
   );
 };
 
 export default Dashboard;
+

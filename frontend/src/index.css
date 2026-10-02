@@ -1,15 +1,39 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #1e293b;
-  --color-secondary: #334155;
-  --color-accent: #2563eb;
+  --color-primary: #0f172a;
+  --color-secondary: #1e293b;
+  --color-accent: #d97706;
+  --color-gold: #eab308;
   --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --vibe-background: #0f172a;
+  --vibe-surface: #1e293b;
+  --vibe-card: #ffffff;
+  --vibe-text-main: #0f172a;
+  --vibe-text-sub: #64748b;
+  --vibe-accent-1: #d97706;
+  --vibe-accent-2: #fbbf24;
+  --vibe-gold: #eab308;
+  --vibe-error: #ef4444;
+  --vibe-success: #10b981;
+  --vibe-warning: #f59e0b;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+  --vibe-font-head: 'Playfair Display', Georgia, serif;
+  --vibe-font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --vibe-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Smooth scrolling */
 html {
   scroll-behavior: smooth;
+  font-family: var(--vibe-font-main);
 }
 
 /* Hide scrollbar for clean mobile look */
