@@ -80,6 +80,7 @@ Seluruh 10 dokumen blueprint proyek tersedia di direktori [/.docs/](.docs/):
 - [🎨 Design System & Tokens](.docs/design-system.md)
 - [🧰 Inventaris Tech Stack](.docs/tech-stack.md)
 - [🔍 Quality & Security Review](.docs/quality_review.md)
+- [🛡️ Security Audit (OWASP)](.docs/security-audit.md)
 - [🧩 Dependency Graph](.docs/dependency-graph.md)
 - [🐛 Issue Tracker](.docs/issues.md)
 - [🚀 Panduan Deployment](.docs/deployment.md)
