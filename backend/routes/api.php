@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AdminController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CaptchaController;
 use App\Http\Controllers\Api\CaseController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\DocumentController;
@@ -10,6 +11,7 @@ use App\Http\Controllers\Api\TaskController;
 use Illuminate\Support\Facades\Route;
 
 // Public endpoints
+Route::get('/captcha', [CaptchaController::class, 'generate'])->middleware('throttle:30,1');
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/public/articles', [PublicContentController::class, 'articles']);
 Route::get('/public/teams', [PublicContentController::class, 'teams']);

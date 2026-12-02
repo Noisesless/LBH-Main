@@ -7,7 +7,8 @@
 ---
 
 ## 1. Modul Autentikasi
-- `POST /api/login` — Rate-limited (`5/menit`), verifikasi password hash, terbitkan Bearer token.
+- `GET /api/captcha` — Terbitkan `captcha_id` + SVG CAPTCHA 5 karakter alfanumerik (single-use, TTL 5 menit).
+- `POST /api/login` — Rate-limited (`5/menit`), verifikasi CAPTCHA + password hash, terbitkan Bearer token.
 - `GET /api/me` *(auth.api)* — Data user aktif (tanpa password).
 - `POST /api/logout` *(auth.api)* — Cabut token aktif.
 

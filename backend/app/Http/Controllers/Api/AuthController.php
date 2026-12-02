@@ -18,6 +18,8 @@ class AuthController extends Controller
         $validated = $request->validate([
             'username' => ['required', 'string', 'max:64'],
             'password' => ['required', 'string', 'max:128'],
+            'captcha_id' => ['required', 'uuid'],
+            'captcha_code' => ['required', 'string', 'max:12'],
         ]);
 
         $throttleKey = 'login:' . $request->ip() . ':' . Str::lower($validated['username']);
@@ -26,6 +28,13 @@ class AuthController extends Controller
             return response()->json([
                 'message' => "Terlalu banyak percobaan login. Coba lagi dalam {$seconds} detik.",
             ], 429);
+        }
+
+        if (! CaptchaController::verifyAndConsume($validated['captcha_id'], $validated['captcha_code'])) {
+            RateLimiter::hit($throttleKey, 60);
+            return response()->json([
+                'message' => 'Kode CAPTCHA salah atau kedaluwarsa.',
+            ], 422);
         }
 
         $user = User::where('username', $validated['username'])->first();

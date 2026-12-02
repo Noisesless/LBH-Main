@@ -25,11 +25,27 @@ class LbhApiTest extends TestCase
         ]);
     }
 
+    private function solveCaptcha(): array
+    {
+        $res = $this->getJson('/api/captcha')->assertOk();
+        $id = $res->json('captcha_id');
+        $image = $res->json('image');
+        $svg = base64_decode(substr($image, strlen('data:image/svg+xml;base64,')));
+        preg_match_all('/<text[^>]*>([A-Z0-9])<\/text>/', $svg, $matches);
+        $code = implode('', $matches[1]);
+        $this->assertSame(5, strlen($code));
+
+        return ['captcha_id' => $id, 'captcha_code' => $code];
+    }
+
     private function loginAs(User $user): string
     {
+        $captcha = $this->solveCaptcha();
+
         $res = $this->postJson('/api/login', [
             'username' => $user->username,
             'password' => 'SecretPass123!',
+            ...$captcha,
         ]);
 
         $res->assertOk()->assertJsonPath('success', true);
@@ -58,9 +74,28 @@ class LbhApiTest extends TestCase
     {
         $admin = $this->createUser('admin', 'admin_test');
 
+        // Wrong CAPTCHA must fail with 422
+        $badCaptcha = $this->solveCaptcha();
+        $this->postJson('/api/login', [
+            'username' => 'admin_test',
+            'password' => 'SecretPass123!',
+            'captcha_id' => $badCaptcha['captcha_id'],
+            'captcha_code' => 'WRONG',
+        ])->assertUnprocessable();
+
+        // Consumed CAPTCHA cannot be replayed even with right code
+        $this->postJson('/api/login', [
+            'username' => 'admin_test',
+            'password' => 'SecretPass123!',
+            ...$badCaptcha,
+        ])->assertUnprocessable();
+
+        // Wrong password with valid CAPTCHA must fail with 401
+        $pwdCaptcha = $this->solveCaptcha();
         $this->postJson('/api/login', [
             'username' => 'admin_test',
             'password' => 'wrong-password',
+            ...$pwdCaptcha,
         ])->assertUnauthorized();
 
         $token = $this->loginAs($admin);
