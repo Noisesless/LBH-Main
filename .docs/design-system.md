@@ -1,6 +1,6 @@
 # 🎨 Design System — LBH Punggawa Keadilan
-**Versi:** 2.0.0  
-**Stack:** Tailwind CSS v4 + React 19 + Standalone PHP 8.4 / Laravel 12  
+**Versi:** 2.1.0  
+**Stack:** Tailwind CSS v4 + React 19 + PHP 8.4/8.5 / Laravel 13  
 **Filosofi Desain:** *Authoritative Elegance, Dignified Legal Heritage, Modern Anti-Slop*
 
 ---

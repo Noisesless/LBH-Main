@@ -19,11 +19,15 @@ export function clearAuthSession() {
 }
 
 export function resolveMediaUrl(path) {
-  if (!path) return '';
-  if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:') || path.startsWith('blob:')) {
-    return path;
+  if (!path || typeof path !== 'string') return '';
+  const trimmed = path.trim();
+  if (/^(javascript|vbscript|data):/i.test(trimmed)) {
+    return '';
   }
-  const clean = path.replace(/^\/+/, '');
+  if (/^https?:\/\//i.test(trimmed) || trimmed.startsWith('blob:')) {
+    return trimmed;
+  }
+  const clean = trimmed.replace(/^\/+/, '');
   return `${API_BASE}/${clean}`;
 }
 

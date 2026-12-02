@@ -14,7 +14,13 @@ class TaskController extends Controller
         $user = $request->user();
         $query = TaskItem::orderByDesc('id');
         if ($user->role === 'client') {
-            $query->where('assigned_to', $user->id);
+            $caseIds = \App\Models\LegalCase::where('client_id', $user->id)
+                ->orWhere('client_name', $user->full_name)
+                ->pluck('id');
+            $query->where(function ($q) use ($user, $caseIds) {
+                $q->where('assigned_to', $user->id)
+                    ->orWhereIn('case_id', $caseIds);
+            });
         }
 
         return response()->json(['tasks' => $query->get()]);

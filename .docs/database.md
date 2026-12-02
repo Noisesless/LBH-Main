@@ -1,89 +1,64 @@
 # 🗄️ Skema Database — LBH Punggawa Keadilan
 
-**Engine:** SQLite (Development Default) / Kompatibel MySQL (Production)  
-**File Database Dev:** `backend/database/database.sqlite`
+**Engine:** MySQL / MariaDB (Production) | SQLite (Development & PHPUnit)
 
 ---
 
-## 1. Entity Relationship Diagram (Teks Ringkas)
+## 1. Entity Relationship Diagram (Ringkas)
 
 ```
-[ users ] 1 ──< [ cases ] (assigned_to / lawyer)
-    │                │
-    │                ├──< [ case_timelines ] (case_id)
-    │                └──< [ documents ] (case_id)
+[ users ] 1 ──< [ api_tokens ] (user_id)
+    │
+    ├──< [ cases ] (client_id / assigned_to)
+    │       ├──< [ case_timelines ] (case_id)
+    │       └──< [ documents ] (case_id)
     │
     └──< [ tasks ] (assigned_to / case_id)
 
 [ courts ] (Master Pengadilan)
-[ articles ] (Konten Berita & Wawasan Hukum)
-[ teams ] (Pengurus & Tenaga Hukum Organisasi)
-[ gallery ] (Dokumentasi Foto Kegiatan)
+[ articles ] (Artikel Edukasi Hukum)
+[ teams ] (Pengurus & Advokat LBH)
+[ galleries ] (Dokumentasi Foto Kegiatan)
 ```
 
 ---
 
 ## 2. Struktur Tabel Utama
 
-### A. Tabel `users`
+### A. `users`
 | Kolom | Tipe Data | Keterangan |
 |---|---|---|
-| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | ID Unik |
-| `username` | VARCHAR(64) UNIQUE | Akun login pengguna |
-| `password` | VARCHAR(255) | Hash kata sandi (Bcrypt) |
-| `full_name`| VARCHAR(128) | Nama lengkap dan gelar advokat |
-| `email` | VARCHAR(128) UNIQUE | Email resmi |
-| `role` | VARCHAR(32) | Hak akses: `admin`, `lawyer`, `client` |
-| `avatar` | VARCHAR(255) NULL | Path file foto profil |
-| `created_at` / `updated_at` | DATETIME | Timestamp pencatatan |
+| `id` | BIGINT / INTEGER PK | ID Unik |
+| `username` | VARCHAR(64) UNIQUE | Username login |
+| `full_name` | VARCHAR(128) | Nama lengkap & gelar |
+| `name` | VARCHAR(255) | Nama tampilan Laravel |
+| `email` | VARCHAR(255) UNIQUE | Email resmi |
+| `role` | VARCHAR(32) | `admin`, `lawyer`, `client` |
+| `avatar` | VARCHAR(255) NULL | Path foto profil |
+| `password` | VARCHAR(255) | Hash kata sandi |
+| `created_at` / `updated_at` | TIMESTAMP | Timestamp sistem |
 
-### B. Tabel `cases`
+### B. `api_tokens`
 | Kolom | Tipe Data | Keterangan |
 |---|---|---|
-| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | ID Kasus |
-| `title` | VARCHAR(255) | Judul perkara / gugatan |
-| `client_id` | INTEGER NULL | Relasi ke `users.id` jika klien terdaftar |
-| `client_name` | VARCHAR(128) | Nama pihak prinsipal / klien |
-| `status` | VARCHAR(32) | `Open`, `In Progress`, `On Hold`, `Closed` |
-| `description` | TEXT | Ringkasan pokok perkara |
-| `court` | VARCHAR(128) | Instansi pengadilan (PN, PA, PTUN, dll) |
-| `case_number` | VARCHAR(64) | Nomor register perkara resmi |
-| `start_date` | DATE | Tanggal pendaftaran perkara |
-| `assigned_to`| INTEGER NULL | Advokat penanggung jawab (`users.id`) |
+| `id` | BIGINT PK | ID Token |
+| `user_id` | FK `users.id` | Pemilik token (cascade delete) |
+| `name` | VARCHAR(64) | Nama klien (`spa`) |
+| `token` | CHAR(64) UNIQUE | Hash SHA-256 token |
+| `last_used_at` / `expires_at` | TIMESTAMP NULL | Masa aktif token (7 hari) |
 
-### C. Tabel `case_timelines`
-| Kolom | Tipe Data | Keterangan |
-|---|---|---|
-| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | ID Catatan Aktivitas |
-| `case_id` | INTEGER | Relasi ke `cases.id` |
-| `date` | DATE | Tanggal persidangan / aktivitas |
-| `activity` | TEXT | Deskripsi sidang/mediasi/pembuktian |
-| `by` | VARCHAR(128) | Nama pencatat / advokat yang hadir |
+### C. `cases` & `case_timelines`
+- **`cases`**: `id`, `title`, `client_id` (FK `users.id` nullable), `client_name`, `status` (`Open`, `In Progress`, `On Hold`, `Closed`), `description`, `court`, `case_number`, `start_date`, `assigned_to` (FK `users.id` nullable).
+- **`case_timelines`**: `id`, `case_id` (FK `cases.id` cascade), `date`, `activity`, `by`.
 
-### D. Tabel `tasks`
-| Kolom | Tipe Data | Keterangan |
-|---|---|---|
-| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | ID Tugas |
-| `title` | VARCHAR(255) | Uraian agenda / to-do list |
-| `date` | DATE | Tenggat waktu agenda |
-| `priority` | VARCHAR(16) | `Tinggi`, `Sedang`, `Rendah` |
-| `status` | VARCHAR(16) | `pending`, `completed` |
-| `type` | VARCHAR(32) | `Sidang`, `Dokumen`, `Konsultasi`, `Mediasi` |
-| `case_id` | INTEGER NULL | Relasi kasus (opsional) |
-| `assigned_to` | INTEGER NULL | Advokat pelaksana |
+### D. `tasks`
+- `id`, `title`, `type` (`Sidang`, `Dokumen`, `Konsultasi`, `Laporan`, `Mediasi`), `priority` (`Tinggi`, `Sedang`, `Rendah`), `date`, `status` (`pending`, `completed`), `case_id` (FK nullable), `assigned_to` (FK nullable).
 
-### E. Tabel `documents`
-| Kolom | Tipe Data | Keterangan |
-|---|---|---|
-| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | ID Berkas |
-| `title` | VARCHAR(255) | Nama berkas dokumen |
-| `type` | VARCHAR(32) | `Surat Kuasa`, `Somasi`, `Gugatan`, `Akta` |
-| `case_id` | INTEGER NULL | Terhubung ke perkara |
-| `file_path`| VARCHAR(255) | Lokasi berkas di storage |
-| `uploaded_by` | INTEGER NULL | ID pengunggah |
+### E. `documents`
+- `id`, `title`, `type` (`Surat Kuasa`, `Somasi`, `Gugatan`, `Akta`, `Perjanjian`, `Lainnya`), `case_id` (FK nullable), `file_path` (privat di `storage/app/private/documents`), `original_name`, `mime_type`, `file_size`, `uploaded_by` (FK nullable).
 
-### F. Tabel Konten Publik: `articles`, `teams`, `gallery`, `courts`
-- **`articles`**: `id`, `category`, `title`, `content`, `image`, `created_at`
-- **`teams`**: `id`, `name`, `position`, `region`, `image`
-- **`gallery`**: `id`, `image`, `css_class`
-- **`courts`**: `id`, `name`
+### F. Konten Publik & Master: `courts`, `articles`, `teams`, `galleries`
+- **`courts`**: `id`, `name` (UNIQUE)
+- **`articles`**: `id`, `category`, `title`, `content`, `image`, `published_at`
+- **`teams`**: `id`, `name`, `position`, `region`, `image`, `sort_order`
+- **`galleries`**: `id`, `image`, `caption`, `css_class`, `sort_order`

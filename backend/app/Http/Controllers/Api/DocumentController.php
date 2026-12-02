@@ -17,7 +17,13 @@ class DocumentController extends Controller
         $user = $request->user();
         $query = Document::orderByDesc('id');
         if ($user->role === 'client') {
-            $query->where('uploaded_by', $user->id);
+            $caseIds = \App\Models\LegalCase::where('client_id', $user->id)
+                ->orWhere('client_name', $user->full_name)
+                ->pluck('id');
+            $query->where(function ($q) use ($user, $caseIds) {
+                $q->where('uploaded_by', $user->id)
+                    ->orWhereIn('case_id', $caseIds);
+            });
         }
 
         $docs = $query->get()->map(fn (Document $d) => $this->serialize($d));

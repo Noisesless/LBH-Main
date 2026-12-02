@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import { User, Lock, WarningCircle, X, SpinnerGap, Eye, EyeSlash, ArrowsClockwise, ShieldCheck } from '@phosphor-icons/react';
 import { apiRequest, setAuthSession } from '../lib/api';
 
-const LoginModal = ({ show, onClose, onLoginSuccess }) => {
+const LoginModalForm = ({ onClose, onLoginSuccess }) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -27,15 +27,20 @@ const LoginModal = ({ show, onClose, onLoginSuccess }) => {
   }, []);
 
   useEffect(() => {
-    if (show) {
-      setError('');
-      setCaptchaCode('');
-      setShowPassword(false);
-      loadCaptcha();
-    }
-  }, [show, loadCaptcha]);
-
-  if (!show) return null;
+    let active = true;
+    apiRequest('/api/captcha', { skipAuth: true })
+      .then(res => {
+        if (active && res?.captcha_id && res?.image) {
+          setCaptcha({ id: res.captcha_id, image: res.image });
+        }
+      })
+      .catch(() => {
+        if (active) setError('Gagal memuat kode verifikasi.');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -57,9 +62,6 @@ const LoginModal = ({ show, onClose, onLoginSuccess }) => {
       if (data?.token && data?.user) {
         setAuthSession(data.token, data.user);
         if (onLoginSuccess) onLoginSuccess(data.user);
-        setUsername('');
-        setPassword('');
-        setCaptchaCode('');
         onClose();
       } else {
         setError('Respons login tidak valid.');
@@ -204,6 +206,11 @@ const LoginModal = ({ show, onClose, onLoginSuccess }) => {
       </div>
     </div>
   );
+};
+
+const LoginModal = ({ show, onClose, onLoginSuccess }) => {
+  if (!show) return null;
+  return <LoginModalForm onClose={onClose} onLoginSuccess={onLoginSuccess} />;
 };
 
 export default LoginModal;

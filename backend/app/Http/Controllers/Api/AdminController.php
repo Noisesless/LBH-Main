@@ -113,7 +113,7 @@ class AdminController extends Controller
             'name' => ['required', 'string', 'max:128'],
             'position' => ['required', 'string', 'max:128'],
             'region' => ['nullable', 'string', 'max:128'],
-            'image' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/|\/?[a-zA-Z0-9_\-\/. ()]+)$/'],
             'image_file' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,avif', 'max:5120'],
         ]);
 
@@ -138,7 +138,7 @@ class AdminController extends Controller
             'name' => ['required', 'string', 'max:128'],
             'position' => ['required', 'string', 'max:128'],
             'region' => ['nullable', 'string', 'max:128'],
-            'image' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/|\/?[a-zA-Z0-9_\-\/. ()]+)$/'],
             'image_file' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,avif', 'max:5120'],
         ]);
 
@@ -201,7 +201,7 @@ class AdminController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:64'],
             'content' => ['required', 'string'],
-            'image' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/|\/?[a-zA-Z0-9_\-\/. ()]+)$/'],
             'image_file' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,avif', 'max:5120'],
             'published_at' => ['nullable', 'date'],
         ]);
@@ -227,7 +227,7 @@ class AdminController extends Controller
             'title' => ['required', 'string', 'max:255'],
             'category' => ['required', 'string', 'max:64'],
             'content' => ['required', 'string'],
-            'image' => ['nullable', 'string', 'max:255'],
+            'image' => ['nullable', 'string', 'max:255', 'regex:/^(https?:\/\/|\/?[a-zA-Z0-9_\-\/. ()]+)$/'],
             'image_file' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,avif', 'max:5120'],
             'published_at' => ['nullable', 'date'],
         ]);
