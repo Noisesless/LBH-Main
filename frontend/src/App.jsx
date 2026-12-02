@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Services from './components/Services';
@@ -10,6 +10,7 @@ import { VisiMisi, KontakCTA, Footer } from './components/Sections';
 import LoginModal from './components/LoginModal';
 import Dashboard from './components/Dashboard';
 import { House, Scales, Users, ShieldCheck, Newspaper, Image as ImageIcon, MapPin, Phone } from '@phosphor-icons/react';
+import { apiRequest, clearAuthSession, getToken } from './lib/api';
 
 const BottomNavItem = ({ href, label, icon, active }) => (
   <a
@@ -42,20 +43,48 @@ function App() {
   const [showLogin, setShowLogin] = useState(false);
   const [currentUser, setCurrentUser] = useState(() => {
     try {
+      const token = getToken();
       const raw = localStorage.getItem('lbh_user');
-      return raw ? JSON.parse(raw) : null;
+      return token && raw ? JSON.parse(raw) : null;
     } catch {
       return null;
     }
   });
 
+  useEffect(() => {
+    const token = getToken();
+    if (!token) {
+      return;
+    }
+
+    apiRequest('/api/me')
+      .then(res => {
+        if (res?.user) {
+          setCurrentUser(res.user);
+          localStorage.setItem('lbh_user', JSON.stringify(res.user));
+        }
+      })
+      .catch(() => {
+        clearAuthSession();
+        setCurrentUser(null);
+      });
+  }, []);
+
   const handleLoginSuccess = (user) => {
     setCurrentUser(user);
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem('lbh_user');
-    setCurrentUser(null);
+  const handleLogout = async () => {
+    try {
+      if (getToken()) {
+        await apiRequest('/api/logout', { method: 'POST' });
+      }
+    } catch {
+      // ignore logout error on expired token
+    } finally {
+      clearAuthSession();
+      setCurrentUser(null);
+    }
   };
 
   if (currentUser) {

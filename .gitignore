@@ -8,6 +8,8 @@ vendor/
 *.env
 **/.env
 **/.env.*
+!.env.example
+!**/.env.example
 
 # SQLite & databases
 *.sqlite
@@ -31,8 +33,11 @@ yarn-error.log*
 # Legacy isolated archive
 /.legacy/
 
-# Standalone tools
+# Standalone tools & AI working snapshots
 /.tools/
+/.scratchpad/
+app-context.md
+handover.md
 
 # IDE files
 .vscode/

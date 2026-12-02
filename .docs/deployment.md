@@ -1,87 +1,79 @@
 # 🚀 Panduan Deployment — LBH Punggawa Keadilan
 
-Dokumen ini memandu langkah deployment arsitektur decoupled (Frontend React 19 + Backend Laravel 12).
+Dokumen ini memandu langkah deployment arsitektur single-domain **Laravel + React 19 SPA** pada **CloudPanel (PHP Site — Template Laravel)**.
 
 ---
 
-## 1. Target Deployment
+## 1. Target Deployment (CloudPanel Single-Domain)
 
-| Komponen | Platform Rekomendasi | Tipe Hosting | Port / Domain |
-|---|---|---|---|
-| **Frontend SPA** | Netlify / Vercel / Cloudflare Pages | Global Edge CDN | `https://lbhpunggawakeadilan.org` |
-| **Backend API** | VPS (Ubuntu 24.04) / Railway / cPanel | PHP 8.4 + SQLite / MySQL | `https://api.lbhpunggawakeadilan.org` |
-
----
-
-## 2. Langkah Deploy Frontend (Netlify / Vercel)
-
-1. **Konfigurasi Build:**
-   - Base directory: `frontend`
-   - Build command: `npm run build`
-   - Publish directory: `frontend/dist`
-2. **Redirects SPA (Netlify):**
-   File `netlify.toml` sudah terpasang di root:
-   ```toml
-   [build]
-     base = "frontend"
-     command = "npm run build"
-     publish = "dist"
-
-   [[redirects]]
-     from = "/*"
-     to = "/index.html"
-     status = 200
-   ```
-3. **Environment Variable:**
-   Tambahkan `VITE_API_URL=https://api.lbhpunggawakeadilan.org/api` di dashboard Netlify/Vercel.
+| Komponen | Konfigurasi CloudPanel | Detail |
+|---|---|---|
+| **Site Type** | `PHP Site` | Vhost Template: `Laravel` |
+| **Domain** | `https://lbhpunggawa.sistemdata.id` | SSL Let's Encrypt aktif |
+| **PHP Version** | `PHP 8.3` / `PHP 8.4` | Sesuai `backend/composer.json` (`^8.3`) |
+| **Document Root** | `<site-root>/backend/public` | Menyajikan Laravel API + React SPA (`/spa`) |
+| **Database** | `MySQL / MariaDB` | Buat database & user di menu **Databases** CloudPanel |
 
 ---
 
-## 3. Langkah Deploy Backend (VPS Nginx + PHP 8.4)
+## 2. Langkah Deploy di Server CloudPanel
 
-1. Clone repository ke `/var/www/lbh-backend`:
+1. **Clone repository ke folder site CloudPanel:**
    ```bash
-   git clone https://github.com/Noisesless/LBH-Main.git /var/www/lbh-backend
-   cd /var/www/lbh-backend/backend
+   git clone https://github.com/Noisesless/LBH-Main.git .
+   cd backend
    ```
-2. Install dependensi produksi:
+2. **Install dependensi PHP produksi:**
    ```bash
-   composer install --no-dev --optimize-autoloader
+   composer install --no-dev --optimize-autoloader --no-scripts
    ```
-3. Set environment `.env`:
+3. **Siapkan environment `.env` (salin dari `backend/.env.example`):**
+   Isi kredensial langsung di server (jangan pernah commit `.env` ke Git):
    ```ini
    APP_NAME="LBH Punggawa Keadilan"
    APP_ENV=production
    APP_DEBUG=false
-   APP_URL=https://api.lbhpunggawakeadilan.org
+   APP_URL=https://lbhpunggawa.sistemdata.id
 
-   DB_CONNECTION=sqlite
-   # Atau jika menggunakan MySQL:
-   # DB_CONNECTION=mysql
-   # DB_HOST=127.0.0.1
-   # DB_PORT=3306
-   # DB_DATABASE=lbh_prod
-   # DB_USERNAME=lbh_user
-   # DB_PASSWORD=secret
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=<db-name>
+   DB_USERNAME=<db-username>
+   DB_PASSWORD=<db-password>
+
+   CORS_ALLOWED_ORIGINS=https://lbhpunggawa.sistemdata.id
+
+   SEED_ADMIN_USERNAME=admin
+   SEED_ADMIN_EMAIL=admin@lbhpunggawa.sistemdata.id
+   SEED_ADMIN_PASSWORD=<strong-admin-password>
    ```
-4. Generate key & migrasi:
+4. **Generate key, migrasi, seed awal, & cache produksi:**
    ```bash
    php artisan key:generate
    php artisan migrate --force
+   php artisan db:seed --force
+   php artisan storage:link
+   php artisan config:cache
+   php artisan route:cache
+   php artisan view:cache
    ```
-5. Permission storage:
+5. **Permission folder storage & cache:**
    ```bash
    chmod -R 775 storage bootstrap/cache
-   chown -R www-data:www-data storage bootstrap/cache
    ```
-6. Setup Nginx VirtualHost mengarah ke `/var/www/lbh-backend/backend/public`.
+6. **(Opsional jika mengubah frontend di server):**
+   Bundle produksi React sudah ter-build di `backend/public/spa/`. Jika ingin rebuild ulang:
+   ```bash
+   cd ../frontend && npm ci --ignore-scripts && npm run build
+   ```
 
 ---
 
-## 4. Rollback Plan
+## 3. Rollback Plan
 
 | Skenario Insiden | Tindakan Cepat |
 |---|---|
-| Build frontend gagal | Rollback ke deployment ID sebelumnya di Netlify/Vercel dalam 1 klik |
 | Error migrasi database | Jalankan `php artisan migrate:rollback --step=1` |
-| API 500 Internal Error | Periksa log di `backend/storage/logs/laravel.log` |
+| API 500 Internal Error | Periksa log di `backend/storage/logs/laravel.log` dan jalankan `php artisan optimize:clear` |
+| Revert rilis kode | `git checkout <commit-sebelumnya>` lalu jalankan `php artisan optimize:clear` |

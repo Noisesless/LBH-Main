@@ -1,13 +1,14 @@
 import React, { useEffect, useState } from 'react';
-import { CalendarBlank, Newspaper, ArrowRight } from '@phosphor-icons/react';
+import { CalendarBlank, Newspaper, ArrowRight, X } from '@phosphor-icons/react';
+import { apiRequest, resolveMediaUrl } from '../lib/api';
 
 const Artikel = () => {
   const [articles, setArticles] = useState([]);
+  const [activeArticle, setActiveArticle] = useState(null);
 
   useEffect(() => {
-    fetch('/data.json')
-      .then(r => r.json())
-      .then(d => setArticles(d.articles || []))
+    apiRequest('/api/public/articles', { skipAuth: true })
+      .then(d => setArticles(d?.articles || []))
       .catch(() => setArticles([]));
   }, []);
 
@@ -26,11 +27,12 @@ const Artikel = () => {
             articles.map(art => (
               <div
                 key={art.id}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 flex flex-col text-left group hover:-translate-y-1 hover:border-amber-500/30"
+                onClick={() => setActiveArticle(art)}
+                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 flex flex-col text-left group hover:-translate-y-1 hover:border-amber-500/30 cursor-pointer"
               >
                 <div className="h-52 bg-slate-100 overflow-hidden relative">
                   <img
-                    src={art.image ? '/' + art.image.replace(/^\/+/, '') : '/law2.jpg'}
+                    src={art.image ? resolveMediaUrl(art.image) : '/law2.jpg'}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     alt={art.title}
                   />
@@ -53,7 +55,7 @@ const Artikel = () => {
                     <span className="text-slate-400 font-medium flex items-center gap-1.5">
                       <CalendarBlank size={16} weight="regular" /> {art.created_at}
                     </span>
-                    <span className="text-amber-600 font-bold hover:underline cursor-pointer flex items-center gap-1 group/btn">
+                    <span className="text-amber-600 font-bold hover:underline flex items-center gap-1 group/btn">
                       <span>Baca</span>
                       <ArrowRight size={14} weight="bold" className="group-hover/btn:translate-x-0.5 transition-transform" />
                     </span>
@@ -69,6 +71,39 @@ const Artikel = () => {
           )}
         </div>
       </div>
+
+      {activeArticle && (
+        <div className="fixed inset-0 z-[120] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setActiveArticle(null)}>
+          <div className="bg-white w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
+            <div className="relative h-56 bg-slate-900 shrink-0">
+              <img
+                src={activeArticle.image ? resolveMediaUrl(activeArticle.image) : '/law2.jpg'}
+                alt={activeArticle.title}
+                className="w-full h-full object-cover"
+              />
+              <button
+                onClick={() => setActiveArticle(null)}
+                className="absolute top-4 right-4 bg-slate-950/80 text-white w-9 h-9 rounded-full flex items-center justify-center hover:bg-slate-900 transition"
+                aria-label="Tutup Artikel"
+              >
+                <X size={18} weight="bold" />
+              </button>
+              <span className="absolute bottom-4 left-6 bg-slate-950/85 text-amber-400 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-amber-500/30">
+                {activeArticle.category}
+              </span>
+            </div>
+            <div className="p-6 md:p-8 overflow-y-auto">
+              <h3 className="text-2xl font-bold text-slate-900 font-serif mb-2">{activeArticle.title}</h3>
+              <p className="text-xs text-slate-400 mb-5 flex items-center gap-1.5">
+                <CalendarBlank size={14} weight="regular" /> {activeArticle.created_at}
+              </p>
+              <p className="text-slate-700 text-sm md:text-base leading-relaxed whitespace-pre-line">
+                {activeArticle.content}
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { Users } from '@phosphor-icons/react';
+import { apiRequest, resolveMediaUrl } from '../lib/api';
 
 const Team = () => {
   const [teams, setTeams] = useState([]);
 
   useEffect(() => {
-    fetch('/data.json')
-      .then(r => r.json())
-      .then(d => setTeams(d.teams || []))
+    apiRequest('/api/public/teams', { skipAuth: true })
+      .then(d => setTeams(d?.teams || []))
       .catch(() => setTeams([]));
   }, []);
 
@@ -28,10 +28,10 @@ const Team = () => {
         <div className="marquee-container relative z-10">
           <div className="marquee-content">
             {[...teams, ...teams].map((t, idx) => (
-              <div key={idx} className="team-card text-center group shrink-0">
+              <div key={`${t.id}-${idx}`} className="team-card text-center group shrink-0">
                 <div className="w-28 h-28 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-2 border-amber-600/50 shadow-xl mb-4 group-hover:border-amber-400 group-hover:scale-105 transition-all duration-300">
                   <img
-                    src={t.image ? '/' + t.image.replace(/^\/+/, '') : `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1e293b&color=eab308&size=128`}
+                    src={t.image ? resolveMediaUrl(t.image) : `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1e293b&color=eab308&size=128`}
                     className="w-full h-full object-cover object-top"
                     alt={t.name}
                   />

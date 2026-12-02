@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { User, Lock, WarningCircle, X, SpinnerGap } from '@phosphor-icons/react';
+import { apiRequest, setAuthSession } from '../lib/api';
 
 const LoginModal = ({ show, onClose, onLoginSuccess }) => {
   const [username, setUsername] = useState('');
@@ -15,19 +16,23 @@ const LoginModal = ({ show, onClose, onLoginSuccess }) => {
     setLoading(true);
 
     try {
-      const res = await fetch('/data.json');
-      const data = await res.json();
-      const user = (data.users || []).find(u => u.username === username && u.password === password);
+      const data = await apiRequest('/api/login', {
+        method: 'POST',
+        body: { username, password },
+        skipAuth: true,
+      });
 
-      if (user) {
-        localStorage.setItem('lbh_user', JSON.stringify(user));
-        if (onLoginSuccess) onLoginSuccess(user);
+      if (data?.token && data?.user) {
+        setAuthSession(data.token, data.user);
+        if (onLoginSuccess) onLoginSuccess(data.user);
+        setUsername('');
+        setPassword('');
         onClose();
       } else {
-        setError('Username atau password salah.');
+        setError('Respons login tidak valid.');
       }
-    } catch {
-      setError('Gagal terhubung ke server.');
+    } catch (err) {
+      setError(err.message || 'Gagal terhubung ke server.');
     } finally {
       setLoading(false);
     }
@@ -61,6 +66,7 @@ const LoginModal = ({ show, onClose, onLoginSuccess }) => {
                 onChange={e => setUsername(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm transition"
                 placeholder="Username"
+                autoComplete="username"
                 required
               />
             </div>
@@ -78,6 +84,7 @@ const LoginModal = ({ show, onClose, onLoginSuccess }) => {
                 onChange={e => setPassword(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none text-sm transition"
                 placeholder="Password"
+                autoComplete="current-password"
                 required
               />
             </div>
@@ -101,17 +108,10 @@ const LoginModal = ({ show, onClose, onLoginSuccess }) => {
                 <span>Memproses...</span>
               </>
             ) : (
-              <span>Masuk Portal</span>
+              'Masuk Sistem'
             )}
           </button>
         </form>
-
-        <div className="mt-6 text-center text-xs text-gray-400">
-          <p>Demo Credentials:</p>
-          <p>Admin: admin / admin123</p>
-          <p>Lawyer: lawyer1 / password123</p>
-          <p>Client: client1 / client123</p>
-        </div>
       </div>
     </div>
   );
