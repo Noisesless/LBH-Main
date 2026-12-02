@@ -51,6 +51,7 @@ class LbhApiTest extends TestCase
         $galleryRes->assertOk()->assertJsonCount(5, 'gallery');
 
         $this->getJson('/api/dashboard')->assertUnauthorized();
+        $this->getJson('/api/users')->assertNotFound();
     }
 
     public function test_login_me_and_logout_lifecycle(): void
