@@ -30,9 +30,9 @@ const Artikel = () => {
                 onClick={() => setActiveArticle(art)}
                 className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-200/80 flex flex-col text-left group hover:-translate-y-1 hover:border-amber-500/30 cursor-pointer"
               >
-                <div className="h-52 bg-slate-100 overflow-hidden relative">
+                <div className="h-52 bg-slate-950 overflow-hidden relative">
                   <img
-                    src={art.image ? resolveMediaUrl(art.image) : '/law2.jpg'}
+                    src={art.image ? resolveMediaUrl(art.image) : '/artikel/artikel-pidana.jpg'}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     alt={art.title}
                   />
@@ -77,7 +77,7 @@ const Artikel = () => {
           <div className="bg-white w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl max-h-[90vh] flex flex-col" onClick={e => e.stopPropagation()}>
             <div className="relative h-56 bg-slate-900 shrink-0">
               <img
-                src={activeArticle.image ? resolveMediaUrl(activeArticle.image) : '/law2.jpg'}
+                src={activeArticle.image ? resolveMediaUrl(activeArticle.image) : '/artikel/artikel-pidana.jpg'}
                 alt={activeArticle.title}
                 className="w-full h-full object-cover"
               />

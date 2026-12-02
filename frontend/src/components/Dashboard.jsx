@@ -1074,7 +1074,7 @@ const Dashboard = ({ user, onLogout }) => {
                         <tbody className="divide-y divide-gray-50">
                           {articles.map(a => (
                             <tr key={a.id} className="hover:bg-slate-50 transition-colors group">
-                              <td className="px-6 py-4"><img src={a.image ? resolveMediaUrl(a.image) : '/law2.jpg'} className="w-12 h-12 rounded object-cover border border-gray-200" alt="" /></td>
+                              <td className="px-6 py-4"><img src={a.image ? resolveMediaUrl(a.image) : '/artikel/artikel-pidana.jpg'} className="w-12 h-12 rounded object-cover border border-gray-200" alt="" /></td>
                               <td className="px-6 py-4"><div className="font-semibold text-slate-800 text-sm">{a.title}</div></td>
                               <td className="px-6 py-4"><span className="px-2.5 py-1 bg-gray-100 text-gray-700 rounded-lg text-xs font-medium uppercase">{a.category}</span></td>
                               <td className="px-6 py-4"><span className="text-sm text-slate-500">{a.created_at}</span></td>
@@ -1249,7 +1249,7 @@ const Dashboard = ({ user, onLogout }) => {
                 className="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-lg file:border-0 file:bg-slate-100 file:text-slate-800 hover:file:bg-slate-200"
               />
             </div>
-            <Input label="Atau Path Cover (opsional)" value={newArticle.image} onChange={v => setNewArticle({ ...newArticle, image: v })} placeholder="law2.jpg" />
+            <Input label="Atau Path Cover (opsional)" value={newArticle.image} onChange={v => setNewArticle({ ...newArticle, image: v })} placeholder="artikel/artikel-pidana.jpg" />
             <label className="block text-sm font-medium text-gray-700 mb-1">Konten *</label>
             <textarea rows={6} value={newArticle.content} onChange={e => setNewArticle({ ...newArticle, content: e.target.value })} className="w-full px-4 py-2.5 border border-gray-200 rounded-xl focus:ring-2 focus:ring-yellow-500 focus:outline-none text-sm"></textarea>
           </div>
