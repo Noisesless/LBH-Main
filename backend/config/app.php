@@ -123,4 +123,9 @@ return [
         'store' => env('APP_MAINTENANCE_STORE', 'database'),
     ],
 
+    'nginx_security_headers' => filter_var(
+        env('NGINX_HANDLES_SECURITY_HEADERS', false),
+        FILTER_VALIDATE_BOOLEAN
+    ),
+
 ];

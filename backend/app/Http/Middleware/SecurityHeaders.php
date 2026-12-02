@@ -12,7 +12,7 @@ class SecurityHeaders
     {
         $response = $next($request);
 
-        if (! filter_var(env('NGINX_HANDLES_SECURITY_HEADERS', false), FILTER_VALIDATE_BOOLEAN)) {
+        if (! config('app.nginx_security_headers', false)) {
             $response->headers->set('X-Content-Type-Options', 'nosniff');
             $response->headers->set('X-Frame-Options', 'SAMEORIGIN');
             $response->headers->set('Referrer-Policy', 'strict-origin-when-cross-origin');
