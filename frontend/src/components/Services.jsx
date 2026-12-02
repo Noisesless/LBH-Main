@@ -46,9 +46,9 @@ const Services = () => {
                   <div className="w-14 h-14 bg-amber-50 text-amber-700 flex items-center justify-center rounded-xl text-2xl mb-5 group-hover:bg-amber-600 group-hover:text-white transition-all duration-300 shadow-sm">
                     <IconComponent size={28} weight="duotone" />
                   </div>
-                  <h4 className="text-lg font-bold text-slate-900 mb-2.5 group-hover:text-amber-700 transition-colors">
+                  <h3 className="text-lg font-bold text-slate-900 mb-2.5 group-hover:text-amber-700 transition-colors">
                     {s.title}
-                  </h4>
+                  </h3>
                   <p className="text-slate-600 text-sm leading-relaxed font-normal">
                     {s.desc}
                   </p>

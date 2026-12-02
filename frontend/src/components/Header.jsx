@@ -5,9 +5,9 @@ const Header = ({ onLoginClick }) => {
     <header className="bg-slate-950/90 backdrop-blur-md fixed w-full top-0 z-50 border-b border-amber-600/20 shadow-xl transition-all duration-300">
       <div className="max-w-7xl mx-auto px-4 md:px-8 h-16 md:h-20 flex justify-between items-center">
         <div className="flex items-center gap-3">
-          <img src="/logo lbh.jpeg" alt="Logo LBH PK" className="h-10 w-10 md:h-12 md:w-12 rounded-full object-cover" />
+          <img src="/logo lbh.jpeg" alt="Logo LBH Punggawa Keadilan" width="48" height="48" className="h-10 w-10 md:h-12 md:w-12 rounded-full object-cover" />
           <div>
-            <h1 className="text-sm md:text-lg font-bold text-amber-400 tracking-tight leading-tight">PUNGGAWA KEADILAN</h1>
+            <p className="text-sm md:text-lg font-bold text-amber-400 tracking-tight leading-tight">PUNGGAWA KEADILAN</p>
             <p className="text-[9px] md:text-[10px] text-amber-500/80 tracking-widest uppercase font-semibold">Pro Justitia</p>
           </div>
         </div>

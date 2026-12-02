@@ -84,9 +84,9 @@ const LoginModalForm = ({ onClose, onLoginSuccess }) => {
         </button>
         <div className="text-center mb-7 mt-1">
           <div className="mb-4 flex justify-center">
-            <img src="/logo lbh.jpeg" alt="Logo LBH PK" className="h-20 w-20 rounded-full object-cover" />
+            <img src="/logo lbh.jpeg" alt="Logo LBH PK" width="80" height="80" className="h-20 w-20 rounded-full object-cover" />
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 font-serif">PUNGGAWA KEADILAN</h1>
+          <h2 className="text-2xl font-bold text-slate-900 font-serif">PUNGGAWA KEADILAN</h2>
           <p className="text-[10px] text-amber-600 font-bold tracking-[0.2em] uppercase mt-1">Pro Justitia</p>
           <p className="text-slate-500 text-xs mt-2">Portal Sistem Manajemen Kantor Hukum</p>
         </div>

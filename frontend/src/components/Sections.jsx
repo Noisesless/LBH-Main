@@ -79,7 +79,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 mb-12">
         <div>
           <div className="flex items-center gap-3 mb-5">
-            <img src="/logo lbh.jpeg" alt="Logo LBH PK" className="h-11 w-11 rounded-full object-cover" />
+            <img src="/logo lbh.jpeg" alt="Logo LBH Punggawa Keadilan" width="44" height="44" loading="lazy" className="h-11 w-11 rounded-full object-cover" />
             <div>
               <h2 className="text-lg font-bold text-amber-400 font-serif">Punggawa Keadilan</h2>
               <p className="text-[10px] text-amber-500/80 uppercase font-semibold tracking-wider">Pro Justitia</p>
@@ -87,19 +87,19 @@ const Footer = () => {
           </div>
           <p className="text-sm leading-relaxed mb-5 text-slate-400">Pembela Rakyat, Penegak Keadilan. Mendedikasikan ilmu dan integritas untuk memberikan bantuan hukum berkualitas bagi seluruh lapisan masyarakat.</p>
           <div className="flex gap-3">
-            <a href="#" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-950 hover:bg-amber-500 hover:border-amber-500 transition-all" title="Facebook">
+            <a href="#kontak" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-950 hover:bg-amber-500 hover:border-amber-500 transition-all" aria-label="Facebook" title="Facebook">
               <FacebookLogo size={18} weight="fill" />
             </a>
-            <a href="#" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-950 hover:bg-amber-500 hover:border-amber-500 transition-all" title="Instagram">
+            <a href="#kontak" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-950 hover:bg-amber-500 hover:border-amber-500 transition-all" aria-label="Instagram" title="Instagram">
               <InstagramLogo size={18} weight="fill" />
             </a>
-            <a href="#" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-950 hover:bg-amber-500 hover:border-amber-500 transition-all" title="TikTok">
+            <a href="#kontak" className="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-950 hover:bg-amber-500 hover:border-amber-500 transition-all" aria-label="TikTok" title="TikTok">
               <TiktokLogo size={18} weight="fill" />
             </a>
           </div>
         </div>
         <div>
-          <h4 className="text-amber-400 font-bold mb-5 text-sm uppercase tracking-wider">Sekretariat Pusat</h4>
+          <h3 className="text-amber-400 font-bold mb-5 text-sm uppercase tracking-wider">Sekretariat Pusat</h3>
           <ul className="space-y-3.5 text-sm">
             <li className="flex items-start gap-2.5">
               <MapPin size={18} weight="fill" className="text-amber-500 shrink-0 mt-0.5" />
@@ -116,14 +116,14 @@ const Footer = () => {
           </ul>
         </div>
         <div>
-          <h4 className="text-amber-400 font-bold mb-5 text-sm uppercase tracking-wider">Kantor Cabang Lampung</h4>
+          <h3 className="text-amber-400 font-bold mb-5 text-sm uppercase tracking-wider">Kantor Cabang Lampung</h3>
           <ul className="space-y-3 text-sm">
             <li className="flex items-start gap-2.5">
               <MapPin size={18} weight="fill" className="text-amber-500 shrink-0 mt-0.5" />
               <span>Jl. Wan Abdul Rahman Perum Villa Jasmin Blok B No.2 LK.II, RT 005/RW 000<br/>Kel. Sumber Agung, Kec. Kemiling<br/>Kota Bandar Lampung</span>
             </li>
           </ul>
-          <h4 className="text-amber-400 font-bold mb-3 mt-6 text-sm uppercase tracking-wider">Korwil II OKU Raya</h4>
+          <h3 className="text-amber-400 font-bold mb-3 mt-6 text-sm uppercase tracking-wider">Korwil II OKU Raya</h3>
           <ul className="text-sm">
             <li className="flex items-start gap-2.5">
               <MapPin size={18} weight="fill" className="text-amber-500 shrink-0 mt-0.5" />

@@ -35,7 +35,7 @@ const Legalitas = () => {
                 <div className="w-16 h-16 bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center rounded-2xl text-3xl mb-5 mx-auto shadow-inner">
                   <Icon size={32} weight="duotone" />
                 </div>
-                <h4 className="text-xl font-bold text-amber-300 mb-2 font-serif">{c.title}</h4>
+                <h3 className="text-xl font-bold text-amber-300 mb-2 font-serif">{c.title}</h3>
                 <p className="text-slate-300 text-sm leading-relaxed">{c.line1}</p>
                 <p className="text-amber-400/80 text-xs font-medium mt-1">{c.line2}</p>
               </div>
@@ -49,7 +49,7 @@ const Legalitas = () => {
               onClick={() => setSelectedImg(src)}
               className="rounded-xl overflow-hidden shadow-md hover:shadow-2xl border border-slate-200 transition-all duration-300 cursor-pointer group relative"
             >
-              <img src={src} className="w-full h-52 object-cover object-top group-hover:scale-105 transition-transform duration-500" alt={`Dokumen Legalitas ${i + 1}`} />
+              <img src={src} width="400" height="208" loading="lazy" className="w-full h-52 object-cover object-top group-hover:scale-105 transition-transform duration-500" alt={`Dokumen Legalitas Resmi LBH Punggawa Keadilan ${i + 1}`} />
               <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/40 transition-colors flex items-center justify-center">
                 <span className="opacity-0 group-hover:opacity-100 bg-amber-500 text-slate-950 font-bold text-xs px-3 py-1.5 rounded-lg transition-opacity duration-200 shadow-lg flex items-center gap-1.5">
                   <MagnifyingGlassPlus size={16} weight="bold" /> Perbesar

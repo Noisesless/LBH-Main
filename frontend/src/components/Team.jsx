@@ -32,11 +32,14 @@ const Team = () => {
                 <div className="w-28 h-28 md:w-32 md:h-32 mx-auto rounded-full overflow-hidden border-2 border-amber-600/50 shadow-xl mb-4 group-hover:border-amber-400 group-hover:scale-105 transition-all duration-300">
                   <img
                     src={t.image ? resolveMediaUrl(t.image) : `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1e293b&color=eab308&size=128`}
+                    width="128"
+                    height="128"
+                    loading="lazy"
                     className="w-full h-full object-cover object-top"
-                    alt={t.name}
+                    alt={`${t.name} - ${t.position}`}
                   />
                 </div>
-                <h4 className="text-white font-bold text-sm tracking-wide">{t.name}</h4>
+                <h3 className="text-white font-bold text-sm tracking-wide">{t.name}</h3>
                 <p className="text-amber-400 text-xs font-medium mt-1">{t.position}</p>
                 {t.region && <p className="text-slate-400 text-[11px] mt-0.5">{t.region}</p>}
               </div>

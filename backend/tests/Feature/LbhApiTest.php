@@ -68,6 +68,11 @@ class LbhApiTest extends TestCase
 
         $this->getJson('/api/dashboard')->assertUnauthorized();
         $this->getJson('/api/users')->assertNotFound();
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertHeader('Content-Type', 'application/xml; charset=UTF-8')
+            ->assertSee('<urlset', false);
     }
 
     public function test_login_me_and_logout_lifecycle(): void

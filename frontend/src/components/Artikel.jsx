@@ -33,6 +33,9 @@ const Artikel = () => {
                 <div className="h-52 bg-slate-950 overflow-hidden relative">
                   <img
                     src={art.image ? resolveMediaUrl(art.image) : '/artikel/artikel-pidana.jpg'}
+                    width="400"
+                    height="208"
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     alt={art.title}
                   />
@@ -44,9 +47,9 @@ const Artikel = () => {
                 </div>
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <h4 className="text-lg font-bold mb-2.5 text-slate-900 leading-snug group-hover:text-amber-700 transition-colors font-serif">
+                    <h3 className="text-lg font-bold mb-2.5 text-slate-900 leading-snug group-hover:text-amber-700 transition-colors font-serif">
                       {art.title}
-                    </h4>
+                    </h3>
                     <p className="text-slate-600 text-sm leading-relaxed line-clamp-3">
                       {art.content}
                     </p>

@@ -5,20 +5,20 @@ const Hero = () => {
   return (
     <section id="home" className="relative pt-20 flex items-center justify-center min-h-[100dvh] overflow-hidden">
       <div className="absolute inset-0 z-0">
-        <img src="/galeri/WhatsApp Image 2026-09-21 at 19.12.05 (2).jpeg" className="w-full h-full object-cover scale-105" alt="Hero Background" />
+        <img src="/galeri/WhatsApp Image 2026-09-21 at 19.12.05 (2).jpeg" width="1600" height="900" fetchPriority="high" className="w-full h-full object-cover scale-105" alt="Kantor Sekretariat LBH Punggawa Keadilan" />
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/95 via-slate-900/85 to-slate-950/98"></div>
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(217,119,6,0.12),transparent_70%)] pointer-events-none"></div>
       </div>
       <div className="relative z-10 text-center px-4 md:px-6 max-w-4xl mx-auto text-white">
         <div className="mb-6 flex justify-center">
-          <img src="/logo lbh.jpeg" alt="Logo LBH Punggawa Keadilan" className="h-24 w-24 md:h-28 md:w-28 rounded-full object-cover" />
+          <img src="/logo lbh.jpeg" alt="Logo LBH Punggawa Keadilan" width="112" height="112" className="h-24 w-24 md:h-28 md:w-28 rounded-full object-cover" />
         </div>
         <div className="inline-block px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold tracking-[0.25em] uppercase mb-6">
           Lembaga Bantuan Hukum
         </div>
-        <h2 className="text-4xl sm:text-6xl md:text-7xl font-extrabold mb-3 font-serif tracking-tight leading-tight text-white">
+        <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold mb-3 font-serif tracking-tight leading-tight text-white">
           PUNGGAWA KEADILAN
-        </h2>
+        </h1>
         <p className="text-xl md:text-2xl text-amber-400 italic mb-6 font-serif tracking-wide">Pro Justitia</p>
         <p className="text-base md:text-lg text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed font-light">
           &ldquo;Pembela Rakyat, Penegak Keadilan&rdquo; &mdash; Memberikan layanan bantuan hukum yang independen, profesional, dan terpercaya bagi seluruh lapisan masyarakat.
